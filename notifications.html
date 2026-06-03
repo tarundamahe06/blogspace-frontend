@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications — BlogSpace</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div id="navbar"></div>
+
+    <!-- MAIN -->
+    <main class="container-sm" style="padding-top:2.5rem; padding-bottom:2.5rem">
+
+        <!-- HEADER -->
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:2rem; flex-wrap:wrap; gap:1rem">
+            <div>
+                <h1 style="font-family:var(--font-serif); font-size:2rem">🔔 Notifications</h1>
+                <p class="text-muted mt-1">Stay up to date with your activity</p>
+            </div>
+            <button class="btn btn-outline btn-sm" id="markAllBtn">
+                ✓ Mark all as read
+            </button>
+        </div>
+
+        <!-- NOTIFICATIONS LIST -->
+        <div id="notificationsList"></div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <span class="footer-logo">BlogSpace</span>
+                <nav class="footer-links">
+                    <a href="./index.html">Home</a>
+                    <a href="./profile.html">Profile</a>
+                </nav>
+            </div>
+            <p class="footer-copy">© 2025 BlogSpace | Made with ❤️ by Tarun Damahe.</p>
+        </div>
+    </footer>
+
+    <script src="./js/config.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/notifications.js"></script>
+
+</body>
+</html>

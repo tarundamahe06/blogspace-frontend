@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookmarks — BlogSpace</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div id="navbar"></div>
+
+    <!-- MAIN -->
+    <main class="container" style="padding-top:2.5rem; padding-bottom:2.5rem">
+
+        <div style="margin-bottom:2rem">
+            <h1 style="font-family:var(--font-serif); font-size:2rem">🔖 Saved Stories</h1>
+            <p class="text-muted mt-1">Stories you have bookmarked for later</p>
+        </div>
+
+        <div id="bookmarksGrid" class="blogs-grid"></div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <span class="footer-logo">BlogSpace</span>
+                <nav class="footer-links">
+                    <a href="./index.html">Home</a>
+                    <a href="./editor.html">Write</a>
+                </nav>
+            </div>
+            <p class="footer-copy">© 2025 BlogSpace | Made with ❤️ by Tarun Damahe.</p>
+        </div>
+    </footer>
+
+    <script src="./js/config.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/bookmarks.js"></script>
+
+</body>
+</html>

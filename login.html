@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — BlogSpace</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <div class="auth-page">
+
+        <!-- LEFT PANEL -->
+        <div class="auth-panel">
+            <div class="auth-card">
+                <h1>Welcome back</h1>
+                <p class="auth-sub">Sign in to your BlogSpace account</p>
+
+                <form id="loginForm" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email address</label>
+                        <input
+                            class="form-input"
+                            type="email"
+                            id="email"
+                            placeholder="you@example.com"
+                            required
+                            autocomplete="email"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <div class="pw-wrap">
+                            <input
+                                class="form-input"
+                                type="password"
+                                id="password"
+                                placeholder="••••••••"
+                                required
+                                autocomplete="current-password"
+                            >
+                            <button type="button" class="pw-toggle" id="pwToggle">👁</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="auth-submit" id="loginBtn">
+                        Login
+                    </button>
+                </form>
+
+                <p class="auth-footer">
+                    Don't have an account? <a href="./register.html">Sign up free</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="auth-side">
+            <div style="font-size:4rem">✍️</div>
+            <h2>Share your story with the world</h2>
+            <p>Join thousands of writers publishing their ideas on BlogSpace.</p>
+        </div>
+
+    </div>
+
+    <script src="./js/config.js"></script>
+    <script>
+        // Redirect if already logged in
+        if (isLoggedIn()) window.location.href = './index.html';
+
+        const form     = document.getElementById('loginForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const pwToggle = document.getElementById('pwToggle');
+        const pwInput  = document.getElementById('password');
+
+        // Password toggle
+        pwToggle.addEventListener('click', () => {
+            pwInput.type    = pwInput.type === 'password' ? 'text' : 'password';
+            pwToggle.textContent = pwInput.type === 'password' ? '👁' : '🙈';
+        });
+
+        // Submit
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email    = document.getElementById('email').value.trim();
+            const password = pwInput.value;
+
+            if (!email || !password) {
+                showToast('Please fill in all fields', 'error');
+                return;
+            }
+
+            loginBtn.disabled     = true;
+            loginBtn.innerHTML    = '<span class="btn-spinner"></span> Logging in…';
+
+            try {
+                const res  = await fetch(API.LOGIN, {
+                    method:  'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body:    JSON.stringify({ email, password }),
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    saveTokens(data.access, data.refresh);
+                    saveUser(data.user);
+                    showToast('Welcome back! 🎉');
+                    setTimeout(() => window.location.href = './index.html', 800);
+                } else {
+                    showToast(data.detail || 'Invalid credentials', 'error');
+                }
+            } catch (err) {
+                showToast('Cannot connect to server', 'error');
+            } finally {
+                loginBtn.disabled  = false;
+                loginBtn.innerHTML = 'Login';
+            }
+        });
+    </script>
+
+</body>
+</html>

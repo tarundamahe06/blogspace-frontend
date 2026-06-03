@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlogSpace — Stories Worth Reading</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div id="navbar"></div>
+
+    <!-- HERO -->
+    <section class="hero" id="heroSection">
+        <div class="container">
+            <h1 class="hero-title">Stories worth reading</h1>
+            <p class="hero-sub">
+                Discover beautifully written stories, share your voice,
+                and connect with a community of passionate writers.
+            </p>
+            <div class="hero-cta">
+                <a href="./editor.html"   class="btn btn-primary btn-lg">Start Writing</a>
+                <a href="./discover.html" class="btn btn-outline btn-lg">Discover Writers</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN -->
+    <main class="container" style="padding-top:2.5rem; padding-bottom:2.5rem" id="blogs">
+
+        <!-- FILTER BAR -->
+        <div class="filter-bar">
+            <div class="search-wrap">
+                <span class="search-icon">🔍</span>
+                <input
+                    class="search-input"
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search stories, authors, tags…"
+                    autocomplete="off"
+                >
+            </div>
+            <select class="filter-select" id="categoryFilter">
+                <option value="">All Categories</option>
+            </select>
+            <select class="filter-select" id="sortFilter">
+                <option value="-created_at">Latest</option>
+                <option value="-views">Most Viewed</option>
+            </select>
+            <button class="btn btn-outline btn-sm" id="trendingBtn">
+                🔥 Trending
+            </button>
+        </div>
+
+        <!-- TABS -->
+        <div id="feedTabs" style="display:none; margin-bottom:1.5rem; border-bottom:1px solid var(--border); padding-bottom:0; flex-wrap:wrap; gap:.5rem">
+            <button class="tab-btn active" id="tabAll"  onclick="switchTab('all')">All Stories</button>
+            <button class="tab-btn"        id="tabFeed" onclick="switchTab('feed')">Following</button>
+        </div>
+
+        <!-- BLOGS GRID -->
+        <div id="blogsGrid" class="blogs-grid"></div>
+
+        <!-- PAGINATION -->
+        <div class="pagination" id="pagination" style="display:none">
+            <button class="btn btn-outline btn-sm" id="prevBtn">← Prev</button>
+            <span class="page-info" id="pageInfo"></span>
+            <button class="btn btn-outline btn-sm" id="nextBtn">Next →</button>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <span class="footer-logo">BlogSpace</span>
+                <nav class="footer-links">
+                    <a href="./index.html">Home</a>
+                    <a href="./discover.html">Discover</a>
+                    <a href="./editor.html">Write</a>
+                    <a href="./register.html">Join</a>
+                </nav>
+            </div>
+            <p class="footer-copy">© 2025 BlogSpace | Made with ❤️ by Tarun Damahe.</p>
+        </div>
+    </footer>
+
+    <script src="./js/config.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/home.js"></script>
+
+</body>
+</html>

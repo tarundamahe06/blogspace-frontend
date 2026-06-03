@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Writers — BlogSpace</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div id="navbar"></div>
+
+    <!-- HERO -->
+    <section style="background:linear-gradient(135deg,#f5f3ff,#ede9fe); padding:3rem 0; border-bottom:1px solid var(--border)">
+        <div class="container" style="text-align:center">
+            <h1 style="font-family:var(--font-serif); font-size:2.2rem; margin-bottom:.5rem">
+                Discover Writers
+            </h1>
+            <p style="color:var(--ink-muted); margin-bottom:1.5rem">
+                Find talented writers and follow their stories
+            </p>
+
+            <!-- SEARCH -->
+            <div style="max-width:480px; margin:0 auto; position:relative">
+                <span style="position:absolute; left:1rem; top:50%; transform:translateY(-50%); font-size:1rem">🔍</span>
+                <input
+                    class="form-input"
+                    type="search"
+                    id="writerSearch"
+                    placeholder="Search by name or username…"
+                    autocomplete="off"
+                    style="padding-left:2.8rem; border-radius:9999px"
+                >
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN -->
+    <main class="container" style="padding-top:2.5rem; padding-bottom:2.5rem">
+
+        <!-- TABS -->
+        <div style="display:flex; gap:1rem; border-bottom:1px solid var(--border); margin-bottom:2rem; padding-bottom:0">
+            <button class="tab-btn active" id="tabAll"       onclick="switchWritersTab('all')">All Writers</button>
+            <button class="tab-btn"        id="tabSuggested" onclick="switchWritersTab('suggested')">Suggested</button>
+            <button class="tab-btn"        id="tabFollowing" onclick="switchWritersTab('following')">Following</button>
+        </div>
+
+        <!-- WRITERS LIST -->
+        <div id="writersList"></div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <span class="footer-logo">BlogSpace</span>
+                <nav class="footer-links">
+                    <a href="./index.html">Home</a>
+                    <a href="./editor.html">Write</a>
+                </nav>
+            </div>
+            <p class="footer-copy">© 2025 BlogSpace | Made with ❤️ by Tarun Damahe.</p>
+        </div>
+    </footer>
+
+    <script src="./js/config.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/discover.js"></script>
+
+</body>
+</html>

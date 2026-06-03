@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile — BlogSpace</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div id="navbar"></div>
+
+    <!-- PROFILE HERO -->
+    <section class="profile-hero">
+        <div class="container">
+            <div class="profile-hero-inner" id="profileHero">
+                <div class="loader-wrap" style="padding:2rem 0">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN -->
+    <main class="container" style="padding-top:2.5rem; padding-bottom:2.5rem">
+
+        <!-- TABS -->
+        <div style="display:flex; gap:1rem; border-bottom:1px solid var(--border); margin-bottom:2rem; padding-bottom:0">
+            <button class="tab-btn active" onclick="switchProfileTab('blogs')">Stories</button>
+            <button class="tab-btn"        onclick="switchProfileTab('followers')">Followers</button>
+            <button class="tab-btn"        onclick="switchProfileTab('following')">Following</button>
+        </div>
+
+        <!-- CONTENT -->
+        <div id="profileContent"></div>
+
+    </main>
+
+    <!-- EDIT PROFILE MODAL -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Edit Profile</h3>
+                <button class="modal-close" onclick="closeEditModal()">×</button>
+            </div>
+            <form id="editProfileForm" novalidate>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem">
+                    <div class="form-group">
+                        <label class="form-label" for="editFirstName">First name</label>
+                        <input class="form-input" type="text" id="editFirstName" placeholder="Jane">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="editLastName">Last name</label>
+                        <input class="form-input" type="text" id="editLastName" placeholder="Doe">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="editUsername">Username</label>
+                    <input class="form-input" type="text" id="editUsername" placeholder="janedoe">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="editBio">Bio</label>
+                    <textarea
+                        class="form-input form-textarea"
+                        id="editBio"
+                        placeholder="Tell us about yourself…"
+                        rows="3"
+                        style="min-height:80px"
+                    ></textarea>
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:.75rem; margin-top:.5rem">
+                    <button type="button" class="btn btn-outline" onclick="closeEditModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveProfileBtn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <span class="footer-logo">BlogSpace</span>
+                <nav class="footer-links">
+                    <a href="./index.html">Home</a>
+                    <a href="./editor.html">Write</a>
+                </nav>
+            </div>
+            <p class="footer-copy">© 2025 BlogSpace | Made with ❤️ by Tarun Damahe.</p>
+        </div>
+    </footer>
+
+    <script src="./js/config.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/profile.js"></script>
+
+</body>
+</html>
